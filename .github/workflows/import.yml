@@ -1,0 +1,25 @@
+name: Import project source
+on:
+  push:
+    paths:
+      - "project-import.zip"
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract zip into repo root
+        run: |
+          unzip -o project-import.zip -d /tmp/import
+          src=$(find /tmp/import -maxdepth 1 -mindepth 1 -type d | head -1)
+          if [ -z "$src" ]; then src=/tmp/import; fi
+          rsync -a --exclude '.git' --exclude '.github' "$src"/ ./
+          rm -f project-import.zip
+          git config user.name "import-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          git commit -m "Import Miami Logistics Job Board source" || echo "nothing to commit"
+          git push
