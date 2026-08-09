@@ -1,0 +1,24 @@
+# Render Blueprint — deploy with "New +" → "Blueprint" after pushing this repo to GitHub.
+services:
+  - type: web
+    name: miami-logistics-job-board
+    runtime: docker
+    plan: starter # persistent disks require a paid instance type (free tier has no disk)
+    healthCheckPath: /api/jobs
+    disk:
+      name: data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: PORT
+        value: "5000"
+      - key: DATA_DIR
+        value: /data
+      - key: ADMIN_EMAIL
+        value: nick@tdlx.org
+      - key: ADMIN_PASSWORD
+        sync: false # set in the Render dashboard
+      - key: RECOVERY_KEY
+        sync: false # optional — XXXX-XXXX-XXXX-XXXX
+      - key: ANTHROPIC_API_KEY
+        sync: false # optional — enables AI extraction

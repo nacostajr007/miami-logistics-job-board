@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 420" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ec3e8"/>
+      <stop offset="0.65" stop-color="#cfe9f6"/>
+      <stop offset="1" stop-color="#e9f5fb"/>
+    </linearGradient>
+    <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b6fa8"/>
+      <stop offset="1" stop-color="#0d4d7c"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="420" fill="url(#sky)"/>
+  <!-- distant skyline -->
+  <g fill="#a9c8dc" opacity="0.8">
+    <rect x="60" y="180" width="34" height="120"/>
+    <rect x="104" y="150" width="26" height="150"/>
+    <rect x="140" y="200" width="40" height="100"/>
+    <rect x="190" y="165" width="22" height="135"/>
+    <rect x="222" y="190" width="30" height="110"/>
+    <rect x="1380" y="185" width="30" height="115"/>
+    <rect x="1420" y="160" width="24" height="140"/>
+    <rect x="1454" y="200" width="36" height="100"/>
+  </g>
+  <!-- water -->
+  <rect y="300" width="1600" height="120" fill="url(#water)"/>
+  <g stroke="#ffffff" stroke-opacity="0.15" stroke-width="2">
+    <line x1="0" y1="330" x2="1600" y2="330"/>
+    <line x1="0" y1="360" x2="1600" y2="360"/>
+  </g>
+  <!-- quay -->
+  <rect x="300" y="285" width="1000" height="20" fill="#5a6572"/>
+  <!-- container stacks -->
+  <g>
+    <g transform="translate(340,225)">
+      <rect width="90" height="18" fill="#c0392b"/><rect y="20" width="90" height="18" fill="#2471a3"/><rect y="40" width="90" height="18" fill="#d68910"/>
+    </g>
+    <g transform="translate(450,205)">
+      <rect width="90" height="18" fill="#1e8449"/><rect y="20" width="90" height="18" fill="#c0392b"/><rect y="40" width="90" height="18" fill="#2471a3"/><rect y="60" width="90" height="18" fill="#7d6608"/>
+    </g>
+    <g transform="translate(1080,225)">
+      <rect width="90" height="18" fill="#d68910"/><rect y="20" width="90" height="18" fill="#1e8449"/><rect y="40" width="90" height="18" fill="#c0392b"/>
+    </g>
+  </g>
+  <!-- gantry cranes -->
+  <g fill="none" stroke="#2c3e50" stroke-width="10">
+    <g transform="translate(620,0)">
+      <line x1="0" y1="285" x2="0" y2="90"/>
+      <line x1="120" y1="285" x2="120" y2="90"/>
+      <line x1="-60" y1="90" x2="230" y2="90"/>
+      <line x1="0" y1="150" x2="120" y2="150"/>
+      <line x1="0" y1="90" x2="60" y2="40"/>
+      <line x1="120" y1="90" x2="60" y2="40"/>
+      <line x1="170" y1="90" x2="170" y2="170"/>
+    </g>
+    <g transform="translate(880,0)">
+      <line x1="0" y1="285" x2="0" y2="90"/>
+      <line x1="120" y1="285" x2="120" y2="90"/>
+      <line x1="-60" y1="90" x2="230" y2="90"/>
+      <line x1="0" y1="150" x2="120" y2="150"/>
+      <line x1="0" y1="90" x2="60" y2="40"/>
+      <line x1="120" y1="90" x2="60" y2="40"/>
+      <line x1="-40" y1="90" x2="-40" y2="200"/>
+    </g>
+  </g>
+  <!-- hanging container -->
+  <rect x="1030" y="195" width="60" height="16" fill="#c0392b"/>
+  <!-- ship -->
+  <g transform="translate(560,255)">
+    <path d="M0 45 L40 90 L560 90 L600 45 Z" fill="#22313f"/>
+    <rect x="60" y="10" width="90" height="14" fill="#c0392b"/>
+    <rect x="60" y="26" width="90" height="14" fill="#2471a3"/>
+    <rect x="170" y="10" width="90" height="14" fill="#1e8449"/>
+    <rect x="170" y="26" width="90" height="14" fill="#d68910"/>
+    <rect x="280" y="26" width="90" height="14" fill="#7d6608"/>
+    <rect x="480" y="-14" width="46" height="54" fill="#ecf0f1"/>
+  </g>
+</svg>

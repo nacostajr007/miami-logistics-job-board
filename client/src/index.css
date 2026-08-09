@@ -1,0 +1,99 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 0 0% 100%;
+  --foreground: 210 10% 15%;
+  --card: 0 0% 100%;
+  --card-foreground: 210 10% 15%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 210 10% 15%;
+  /* MDC blue #0055A5 */
+  --primary: 207 100% 33%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 15% 95%;
+  --secondary-foreground: 210 10% 15%;
+  --muted: 210 15% 95%;
+  --muted-foreground: 210 8% 40%;
+  --accent: 210 15% 93%;
+  --accent-foreground: 210 10% 15%;
+  --destructive: 0 72% 45%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 12% 88%;
+  --input: 210 12% 84%;
+  --ring: 207 100% 33%;
+  --sidebar: 0 0% 10%;
+  --sidebar-foreground: 0 0% 98%;
+  --radius: 0.125rem;
+  --shadow-2xs: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-xs: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-sm: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-md: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-lg: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-xl: 0 0 0 0 hsl(0 0% 0% / 0);
+  --shadow-2xl: 0 0 0 0 hsl(0 0% 0% / 0);
+  --elevate-1: rgba(0, 0, 0, 0.03);
+  --elevate-2: rgba(0, 0, 0, 0.08);
+}
+
+.dark {
+  --background: 210 10% 8%;
+  --foreground: 210 10% 92%;
+  --card: 210 10% 11%;
+  --card-foreground: 210 10% 92%;
+  --popover: 210 10% 10%;
+  --popover-foreground: 210 10% 92%;
+  /* Brighter MDC blue #1B75BC */
+  --primary: 207 75% 52%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 8% 16%;
+  --secondary-foreground: 210 10% 92%;
+  --muted: 210 8% 16%;
+  --muted-foreground: 210 8% 62%;
+  --accent: 210 8% 18%;
+  --accent-foreground: 210 10% 92%;
+  --destructive: 0 62% 50%;
+  --destructive-foreground: 0 0% 100%;
+  --border: 210 8% 22%;
+  --input: 210 8% 26%;
+  --ring: 207 75% 52%;
+  --sidebar: 0 0% 7%;
+  --sidebar-foreground: 0 0% 98%;
+  --elevate-1: rgba(255, 255, 255, 0.04);
+  --elevate-2: rgba(255, 255, 255, 0.09);
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+body {
+  font-family: "Open Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hover/active "elevate" utility system — lighten/darken instead of shadows */
+.hover-elevate,
+.active-elevate {
+  position: relative;
+  z-index: 0;
+}
+.hover-elevate::after,
+.active-elevate::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 999;
+}
+.hover-elevate:hover::after {
+  background-color: var(--elevate-1);
+}
+.active-elevate:active::after {
+  background-color: var(--elevate-2);
+}
