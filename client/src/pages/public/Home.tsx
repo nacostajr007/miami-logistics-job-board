@@ -210,12 +210,21 @@ export default function Home() {
 
       {/* Hero banner */}
       <section className="relative">
-        <img
-          src={heroImage}
-          alt="Business & Logistics Academy students with Seaboard Marine and Miami Dade College School of Global Business staff at MDC Wolfson Campus"
-          className="h-56 w-full object-cover sm:h-80 lg:h-96"
-          style={{ objectPosition: "50% 45%" }}
-        />
+        {/* Whole group photo, never cropped (object-contain); a blurred copy fills the sides. */}
+        <div className="relative h-56 w-full overflow-hidden bg-black sm:h-96 lg:h-[30rem]">
+          <img
+            src={heroImage}
+            alt=""
+            aria-hidden="true"
+            className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-2xl"
+          />
+          <img
+            src={heroImage}
+            alt="Business & Logistics Academy students with Seaboard Marine and Miami Dade College School of Global Business staff at MDC Wolfson Campus"
+            className="relative h-full w-full object-contain"
+            data-testid="img-hero"
+          />
+        </div>
         <div className="mx-auto max-w-6xl px-4 py-6">
           <p className="text-lg font-bold text-primary">
             Verified jobs from company career pages only
