@@ -97,7 +97,7 @@ export default function AuthPage() {
       <div className="mx-auto flex max-w-md flex-col items-center px-4 py-16">
         <div className="mb-6 flex items-center gap-3">
           <Logo />
-          <div className="font-bold">Admin — Miami Logistics</div>
+          <div className="font-bold">Admin — Business &amp; Logistics Careers</div>
         </div>
         <Card className="w-full">
           <CardHeader>

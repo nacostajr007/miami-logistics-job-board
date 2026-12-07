@@ -53,7 +53,7 @@ export default function AdminPage() {
       <header className="sticky top-0 z-40 border-b bg-card">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <Logo />
-          <div className="font-bold">Admin — Miami Logistics</div>
+          <div className="font-bold">Admin — Business &amp; Logistics Careers</div>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <span className="text-sm text-muted-foreground" data-testid="text-signed-in-as">
               Signed in as {email}

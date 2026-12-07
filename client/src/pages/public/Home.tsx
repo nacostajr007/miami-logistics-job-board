@@ -195,17 +195,24 @@ export default function Home() {
         <div className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
           <Logo />
           <div>
-            <h1 className="text-xl font-bold leading-tight">Miami Logistics Job Board</h1>
-            <div className="text-sm font-semibold text-primary">School of Global Business</div>
+            <h1 className="text-xl font-bold leading-tight sm:text-2xl">
+              Business &amp; Logistics Career Opportunities
+            </h1>
+            <div className="text-sm font-semibold">
+              <span className="text-primary">Miami Dade College School of Global Business</span>
+              <span className="text-muted-foreground"> × </span>
+              <span style={{ color: "hsl(var(--brand-accent))" }}>Prologis Community Workforce Initiative</span>
+            </div>
           </div>
         </div>
+        <div className="brand-stripe" aria-hidden="true" />
       </header>
 
       {/* Hero banner */}
       <section className="relative">
         <img
           src={heroImage}
-          alt="PortMiami shipping terminal with cranes and cargo containers"
+          alt="Miami port terminal with cranes and cargo containers"
           className="h-48 w-full object-cover sm:h-64"
         />
         <div className="mx-auto max-w-6xl px-4 py-6">
@@ -213,8 +220,9 @@ export default function Home() {
             Verified jobs from company career pages only
           </p>
           <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
-            Every listing is sourced directly from the employer&apos;s own careers site across
-            Miami-Dade and Broward, so you always apply through the real company.
+            Business, finance, aviation, logistics, and skilled-trade jobs and internships across
+            Miami-Dade and Broward. Every listing is sourced directly from the employer&apos;s own
+            careers site, so you always apply through the real company.
           </p>
         </div>
       </section>
@@ -337,8 +345,8 @@ export default function Home() {
       <footer className="border-t py-8">
         <div className="mx-auto max-w-6xl space-y-2 px-4 text-center text-sm text-muted-foreground">
           <p>
-            Miami Logistics Job Board — a Miami Dade College School of Global Business &amp; Prologis
-            Community Workforce Initiative. Miami-Dade &amp; Broward openings.
+            Business &amp; Logistics Career Opportunities — a Miami Dade College School of Global
+            Business &amp; Prologis Community Workforce Initiative. Miami-Dade &amp; Broward openings.
           </p>
           <p>
             <a href={`mailto:${SUPPORT_EMAIL}`} className="text-primary hover:underline">

@@ -9,8 +9,8 @@
   --card-foreground: 210 10% 15%;
   --popover: 0 0% 100%;
   --popover-foreground: 210 10% 15%;
-  /* MDC blue #0055A5 */
-  --primary: 207 100% 33%;
+  /* MDC Blue #24468E (MDC Official Design Guidelines 2024) */
+  --primary: 221 60% 35%;
   --primary-foreground: 0 0% 100%;
   --secondary: 210 15% 95%;
   --secondary-foreground: 210 10% 15%;
@@ -22,7 +22,13 @@
   --destructive-foreground: 0 0% 100%;
   --border: 210 12% 88%;
   --input: 210 12% 84%;
-  --ring: 207 100% 33%;
+  --ring: 221 60% 35%;
+  /* Co-brand tokens: MDC Gray #596B6E, Prologis Dark Green #00544E, Prologis Green #7EDB49 */
+  --brand-mdc: 221 60% 35%;
+  --brand-gray: 189 11% 39%;
+  --brand-prologis: 176 100% 16%;
+  --brand-prologis-bright: 97 67% 57%;
+  --brand-accent: 176 100% 16%;
   --sidebar: 0 0% 10%;
   --sidebar-foreground: 0 0% 98%;
   --radius: 0.125rem;
@@ -45,8 +51,8 @@
   --card-foreground: 210 10% 92%;
   --popover: 210 10% 10%;
   --popover-foreground: 210 10% 92%;
-  /* Brighter MDC blue #1B75BC */
-  --primary: 207 75% 52%;
+  /* MDC Blue, lifted for dark backgrounds */
+  --primary: 221 60% 62%;
   --primary-foreground: 0 0% 100%;
   --secondary: 210 8% 16%;
   --secondary-foreground: 210 10% 92%;
@@ -58,7 +64,8 @@
   --destructive-foreground: 0 0% 100%;
   --border: 210 8% 22%;
   --input: 210 8% 26%;
-  --ring: 207 75% 52%;
+  --ring: 221 60% 62%;
+  --brand-accent: 174 100% 38%;
   --sidebar: 0 0% 7%;
   --sidebar-foreground: 0 0% 98%;
   --elevate-1: rgba(255, 255, 255, 0.04);
@@ -67,6 +74,15 @@
 
 * {
   border-color: hsl(var(--border));
+}
+
+h1, h2, h3, .font-brand {
+  font-family: "Jost", "Futura", "Century Gothic", ui-sans-serif, system-ui, sans-serif;
+}
+
+.brand-stripe {
+  height: 4px;
+  background: linear-gradient(90deg, hsl(var(--brand-mdc)) 0 60%, hsl(var(--brand-prologis)) 60% 90%, hsl(var(--brand-prologis-bright)) 90% 100%);
 }
 
 body {

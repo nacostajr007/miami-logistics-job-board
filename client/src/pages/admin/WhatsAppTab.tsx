@@ -53,7 +53,7 @@ export default function WhatsAppTab() {
   const selectedJobs = allJobs.filter((j) => selected.has(j.id));
 
   const message = useMemo(() => {
-    const parts: string[] = ["*Miami Logistics Job Board* — verified openings"];
+    const parts: string[] = ["*Business & Logistics Career Opportunities* — verified openings"];
     for (const j of selectedJobs) {
       const lines = [`📦 *${j.job_title}* — ${j.company_name || ""}`];
       const meta = jobMetaLine(j);
