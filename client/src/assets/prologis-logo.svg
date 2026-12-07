@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 48" role="img" aria-label="Prologis">
   <g>
-    <path d="M10 38 V14 l12 -8 12 8 v24 h-8 V18 l-4 -3 -4 3 v20 Z" fill="#4ca832"/>
-    <text x="44" y="33" font-family="'Open Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#1b3f94">Prologis</text>
+    <path d="M10 38 V14 l12 -8 12 8 v24 h-8 V18 l-4 -3 -4 3 v20 Z" fill="#7EDB49"/>
+    <text x="44" y="33" font-family="'Open Sans', Arial, sans-serif" font-size="24" font-weight="700" fill="#00544E">Prologis</text>
   </g>
 </svg>

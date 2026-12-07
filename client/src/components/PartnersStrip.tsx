@@ -9,7 +9,7 @@ export function PartnersStrip() {
           Workforce partners
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
-          <span className="inline-flex items-center rounded-sm bg-sidebar px-4 py-2">
+          <span className="inline-flex items-center rounded-sm px-4 py-2" style={{ backgroundColor: "hsl(var(--brand-mdc))" }}>
             <img src={mdcLogo} alt="Miami Dade College" className="h-7" />
           </span>
           <span className="inline-flex items-center rounded-sm bg-white px-4 py-2 border">

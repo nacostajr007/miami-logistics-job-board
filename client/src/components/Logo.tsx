@@ -5,7 +5,7 @@ export function Logo({ className = "h-8 w-8" }: { className?: string }) {
       viewBox="0 0 32 32"
       className={className}
       role="img"
-      aria-label="Miami Logistics Job Board logo"
+      aria-label="Business & Logistics Career Opportunities logo"
     >
       <path
         d="M16 2 L28 7 V15 C28 23 23 28.5 16 30 C9 28.5 4 23 4 15 V7 Z"
