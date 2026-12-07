@@ -1,4 +1,4 @@
-import mdcLogo from "@/assets/mdc-logo.svg";
+import mdcLogo from "@/assets/mdc-logo-white.png";
 import prologisLogo from "@/assets/prologis-logo.svg";
 
 export function PartnersStrip() {
@@ -10,10 +10,10 @@ export function PartnersStrip() {
         </div>
         <div className="flex flex-wrap items-center justify-center gap-4">
           <span className="inline-flex items-center rounded-sm px-4 py-2" style={{ backgroundColor: "hsl(var(--brand-mdc))" }}>
-            <img src={mdcLogo} alt="Miami Dade College" className="h-7" />
+            <img src={mdcLogo} alt="Miami Dade College" className="h-8 w-auto" />
           </span>
-          <span className="inline-flex items-center rounded-sm bg-white px-4 py-2 border">
-            <img src={prologisLogo} alt="Prologis" className="h-7" />
+          <span className="inline-flex items-center rounded-sm px-4 py-2" style={{ backgroundColor: "#1b1b1b" }}>
+            <img src={prologisLogo} alt="Prologis" className="h-7 w-auto" />
           </span>
         </div>
         <p className="max-w-2xl text-sm text-muted-foreground">

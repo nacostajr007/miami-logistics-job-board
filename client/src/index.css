@@ -23,11 +23,13 @@
   --border: 210 12% 88%;
   --input: 210 12% 84%;
   --ring: 221 60% 35%;
-  /* Co-brand tokens: MDC Gray #596B6E, Prologis Dark Green #00544E, Prologis Green #7EDB49 */
+  /* Co-brand tokens. MDC Blue #24468E / MDC Gray #596B6E (MDC Official Design Guidelines 2024).
+     Prologis Green #00A766 / Prologis Cyan #00DCFF (official Prologis logo, prologis.com).
+     --brand-accent stays a darkened Prologis green (#00544E) so small text passes contrast. */
   --brand-mdc: 221 60% 35%;
   --brand-gray: 189 11% 39%;
-  --brand-prologis: 176 100% 16%;
-  --brand-prologis-bright: 97 67% 57%;
+  --brand-prologis: 155 100% 33%;
+  --brand-prologis-bright: 190 100% 50%;
   --brand-accent: 176 100% 16%;
   --sidebar: 0 0% 10%;
   --sidebar-foreground: 0 0% 98%;
