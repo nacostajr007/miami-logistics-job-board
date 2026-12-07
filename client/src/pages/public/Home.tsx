@@ -19,7 +19,7 @@ import { JOB_CATEGORIES, SUPPORT_EMAIL } from "@shared/constants";
 import { parseSalaryValue } from "@shared/salary";
 import { safeHref } from "@shared/urlSafety";
 import type { JobWithCompany } from "@shared/schema";
-import heroImage from "@/assets/hero-port.svg";
+import heroImage from "@/assets/hero-seaboard-marine-mdc.jpg";
 
 const SORT_OPTIONS = [
   "Newest",
@@ -212,8 +212,9 @@ export default function Home() {
       <section className="relative">
         <img
           src={heroImage}
-          alt="Miami port terminal with cranes and cargo containers"
-          className="h-48 w-full object-cover sm:h-64"
+          alt="Business & Logistics Academy students with Seaboard Marine and Miami Dade College School of Global Business staff at MDC Wolfson Campus"
+          className="h-56 w-full object-cover sm:h-80 lg:h-96"
+          style={{ objectPosition: "50% 45%" }}
         />
         <div className="mx-auto max-w-6xl px-4 py-6">
           <p className="text-lg font-bold text-primary">
