@@ -258,6 +258,11 @@ export async function checkOneJob(job: JobWithCompany): Promise<CheckResult> {
   };
 
   const markStatus = (status: string, outcome: CheckOutcome, detail: string): CheckResult => {
+    // Closed/dead postings are purged, not kept as "Expired" rows.
+    if (status === "Expired") {
+      storage.deleteJob(job.id);
+      return { ...base, outcome: "deleted", detail };
+    }
     storage.updateJob(job.id, { status, last_checked_at: new Date() } as never);
     return { ...base, outcome, detail };
   };
@@ -372,12 +377,16 @@ export async function checkLinksBatch(
   for (const job of batch) {
     results.push(await checkOneJob(job));
   }
-  const nextOffset = offset + batch.length;
+  // Deleted rows shift every later job up in the list, so advance only past the
+  // jobs that still exist; otherwise the next batch silently skips jobs.
+  const deletedCount = results.filter((r) => r.outcome === "deleted").length;
+  const nextOffset = offset + batch.length - deletedCount;
+  const remaining = total - deletedCount;
   return {
     results,
     processed: batch.length,
-    total,
-    hasMore: nextOffset < total,
+    total: remaining,
+    hasMore: nextOffset < remaining,
     nextOffset,
   };
 }
