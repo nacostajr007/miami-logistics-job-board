@@ -65,7 +65,9 @@ export default function LinkCheckerTab() {
         processedSoFar += batch.processed;
         setResults([...collected]);
         setProcessed(processedSoFar);
-        setTotal(batch.total);
+        // batch.total is the job count after this batch's deletions; the grand total is
+        // what we've already checked plus what's still ahead of nextOffset.
+        setTotal(processedSoFar + Math.max(0, batch.total - (batch.nextOffset ?? 0)));
         if (!batch.hasMore) break;
         offset = batch.nextOffset ?? offset + batch.processed;
       }
@@ -102,7 +104,7 @@ export default function LinkCheckerTab() {
         </div>
         <p className="mt-2 text-sm text-muted-foreground">
           Scans every job&apos;s URL for closed postings, dead links, and out-of-area listings, then
-          updates statuses.
+          deletes closed and out-of-area postings.
         </p>
       </div>
 
