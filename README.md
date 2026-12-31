@@ -62,6 +62,8 @@ starts empty and is populated through the admin tools.
 - The link checker's closed-phrase list reproduces the spec's list verbatim. The enumerated list in
   the spec contains 139 phrases (its "141" count claim is internally inconsistent with its own
   itemized list); the verbatim list was kept.
+- The link checker treats only HTTP 404 and 410 as proof a posting is gone. Other failures (401/403,
+  429 after one retry, 5xx, network errors) are reported as "error" and leave the job unchanged.
 - SSRF protection (DNS-resolving, private/loopback/link-local rejection) guards both AI extraction
   and the link checker. Extraction input is https-only; the link checker also allows http job pages.
 - Rate limits: login 20/15min/IP, reset 10/15min/IP, extraction 100/hr/admin, default 100/hr. The

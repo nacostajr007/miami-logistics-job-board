@@ -214,7 +214,6 @@ export function findClosedPhrase(body: string): string | null {
 
 async function fetchWithTimeout(
   url: string,
-  method: "HEAD" | "GET",
   timeoutMs: number,
   maxBytes: number,
 ): Promise<{ status: number; body: string }> {
@@ -222,20 +221,28 @@ async function fetchWithTimeout(
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
     const res = await fetch(url, {
-      method,
       signal: controller.signal,
       redirect: "follow",
       headers: { "User-Agent": "Mozilla/5.0 (compatible; MiamiLogisticsJobBoard/1.0)" },
     });
-    let body = "";
-    if (method === "GET") {
-      const text = await res.text();
-      body = text.slice(0, maxBytes);
-    }
-    return { status: res.status, body };
+    const text = await res.text();
+    return { status: res.status, body: text.slice(0, maxBytes) };
   } finally {
     clearTimeout(timer);
   }
+}
+
+// Only these statuses prove a posting is gone. Anything else ≥ 400 (401/403 bot walls, 429 rate
+// limits, 5xx outages) says nothing about the job, and an "Expired" result deletes the row.
+const GONE_STATUSES = new Set([404, 410]);
+const RATE_LIMIT_RETRY_MS = 3000;
+
+/** GET that waits and retries once when the site rate-limits us. */
+async function getPage(url: string, maxBytes: number): Promise<{ status: number; body: string }> {
+  const res = await fetchWithTimeout(url, 15000, maxBytes);
+  if (res.status !== 429) return res;
+  await new Promise((resolve) => setTimeout(resolve, RATE_LIMIT_RETRY_MS));
+  return fetchWithTimeout(url, 15000, maxBytes);
 }
 
 // ---------- Per-job check ----------
@@ -267,6 +274,17 @@ export async function checkOneJob(job: JobWithCompany): Promise<CheckResult> {
     return { ...base, outcome, detail };
   };
 
+  // Leaves the job's current status alone: the check was inconclusive.
+  const couldNotCheck = (detail: string): CheckResult => {
+    storage.updateJob(job.id, { last_checked_at: new Date() } as never);
+    return { ...base, outcome: "error", detail };
+  };
+
+  const httpFailure = (status: number): CheckResult =>
+    GONE_STATUSES.has(status)
+      ? markStatus("Expired", "expired", `HTTP ${status}`)
+      : couldNotCheck(`Could not check: HTTP ${status}`);
+
   // 1. Missing/empty job_url
   if (!job.job_url || !job.job_url.trim()) {
     return markStatus("Expired", "expired", "Missing job URL");
@@ -284,9 +302,9 @@ export async function checkOneJob(job: JobWithCompany): Promise<CheckResult> {
     try {
       const guard = await ssrfGuard(url, { httpsOnly: false });
       if (!guard.ok) throw new Error(guard.reason);
-      const res = await fetchWithTimeout(url, "GET", 15000, 500 * 1024);
+      const res = await getPage(url, 500 * 1024);
       if (res.status >= 400) {
-        return markStatus("Expired", "expired", `HTTP ${res.status}`);
+        return httpFailure(res.status);
       }
       const needle = job.job_title.toLowerCase().replace(/\s+/g, " ").trim();
       const haystack = res.body.toLowerCase().replace(/\s+/g, " ");
@@ -295,8 +313,7 @@ export async function checkOneJob(job: JobWithCompany): Promise<CheckResult> {
       }
       return markStatus("Expired", "expired", "Title no longer listed on shared careers page");
     } catch (err) {
-      storage.updateJob(job.id, { last_checked_at: new Date() } as never);
-      return { ...base, outcome: "error", detail: `Fetch failed: ${(err as Error).message}` };
+      return couldNotCheck(`Fetch failed: ${(err as Error).message}`);
     }
   }
 
@@ -312,29 +329,23 @@ export async function checkOneJob(job: JobWithCompany): Promise<CheckResult> {
   // 5. SSRF guard
   const guard = await ssrfGuard(url, { httpsOnly: false });
   if (!guard.ok) {
-    storage.updateJob(job.id, { last_checked_at: new Date() } as never);
-    return { ...base, outcome: "error", detail: `Fetch blocked: ${guard.reason}` };
+    return couldNotCheck(`Fetch blocked: ${guard.reason}`);
   }
 
-  // 6. HEAD then GET
+  // 6. GET the page. No HEAD first: some careers sites answer HEAD with 403/404 for live postings.
   let status = 0;
   let body = "";
   try {
-    const head = await fetchWithTimeout(url, "HEAD", 8000, 0);
-    status = head.status;
-    if (head.status === 405 || head.status === 501 || head.status < 400) {
-      const get = await fetchWithTimeout(url, "GET", 15000, 50 * 1024);
-      status = get.status;
-      body = get.body;
-    }
+    const get = await getPage(url, 50 * 1024);
+    status = get.status;
+    body = get.body;
   } catch (err) {
-    storage.updateJob(job.id, { last_checked_at: new Date() } as never);
-    return { ...base, outcome: "error", detail: `Fetch failed: ${(err as Error).message}` };
+    return couldNotCheck(`Fetch failed: ${(err as Error).message}`);
   }
 
   // 7. HTTP status ≥ 400
   if (status >= 400) {
-    return markStatus("Expired", "expired", `HTTP ${status}`);
+    return httpFailure(status);
   }
 
   // 8. Closed-phrase scan
