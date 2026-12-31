@@ -76,9 +76,10 @@ export default function LinkCheckerTab() {
       const expiredCount = collected.filter(
         (r) => r.outcome === "expired" || r.outcome === "deleted",
       ).length;
+      const uncheckedCount = collected.filter((r) => r.outcome === "error").length;
       toast({
         title: "Link check complete",
-        description: `${processedSoFar} checked, ${expiredCount} expired/removed.`,
+        description: `${processedSoFar} checked, ${expiredCount} expired/removed, ${uncheckedCount} couldn't be checked.`,
       });
     } catch (err) {
       toast({
@@ -104,7 +105,8 @@ export default function LinkCheckerTab() {
         </div>
         <p className="mt-2 text-sm text-muted-foreground">
           Scans every job&apos;s URL for closed postings, dead links, and out-of-area listings, then
-          deletes closed and out-of-area postings.
+          deletes closed and out-of-area postings. Jobs whose site blocks the check are kept as they
+          are.
         </p>
       </div>
 
